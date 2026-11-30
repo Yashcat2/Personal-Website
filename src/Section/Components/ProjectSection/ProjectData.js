@@ -5,6 +5,7 @@ import ff from '../../../Assests/ProjectAssests/ff.png';
 import pms from '../../../Assests/ProjectAssests/pms.png';
 import lps from '../../../Assests/ProjectAssests/lps.png';
 import gui from '../../../Assests/ProjectAssests/gui.png';
+import ctiPipeline from '../../../Assests/ProjectAssests/cti.png'; // add a screenshot of the graph view or dashboard
 
 const projects = [
     {
@@ -71,6 +72,14 @@ const projects = [
       techUsed: ['Java', 'OOP',],
       date: 'Nov 2024',
     },
+  {
+  title: 'AI-Driven Cyber Threat Intelligence Pipeline (Final Year Project)',
+  description:
+    'Built, as part of a four-person team, an end-to-end cyber threat intelligence platform that collects reports from open-web, dark-web (Tor) and Telegram sources and turns them into a searchable knowledge graph. Unstructured text is cleaned, chunked, and processed along two paths: semantic search over embeddings, and structured extraction of IoCs, entities and relationships. A grounding check on LLM-based relation extraction cut hallucinated relationships from 99.8% to 0.0% on hard-negative pairs. Analysts query the data through a local Llama 3 RAG chat, explore it in a graph view, and confirm or reject findings in a validation console. My work covered the open-web and Telegram crawlers, token-aware chunking, frontend-API integration and co-writing the IEEE paper, which was accepted at BuildSec 2026.',
+  imageSrc: ctiPipeline,
+  techUsed: ['Python', 'FastAPI', 'Next.js', 'React.js', 'PostgreSQL', 'Neo4j', 'ChromaDB', 'Llama 3 (Ollama)', 'SecureBERT', 'spaCy', 'Selenium', 'Docker'],
+  date: 'Jan 2026 - Nov 2026',
+},
   ];
   
   export default projects;

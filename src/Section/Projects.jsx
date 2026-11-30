@@ -1,49 +1,63 @@
 import React, { useState, useEffect, useRef } from 'react';
 import projects from './Components/ProjectSection/ProjectData';
+import ProjectModal from './Components/ProjectSection/ProjectModal';
 
 const Projects = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [rotation, setRotation] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const selectedRef = useRef(null);
   const sectionRef = useRef(null);
+  const scrollCount = useRef(0);
+  const hasCompleted = useRef(false);
+
   const quantity = projects.length;
   const anglePerCard = 360 / quantity;
-const scrollCount = useRef(0);
-const hasCompleted = useRef(false);
+
+  const openProject = (p) => {
+    selectedRef.current = p;
+    setSelected(p);
+  };
+
+  const closeProject = () => {
+    selectedRef.current = null;
+    setSelected(null);
+  };
 
   useEffect(() => {
-  const section = sectionRef.current;
+    const section = sectionRef.current;
 
-  
+    const onWheel = (e) => {
+      if (selectedRef.current) return; // popup open: let it scroll normally
 
-const onWheel = (e) => {
-  const rect = section.getBoundingClientRect();
-  const inView = rect.top <= 100 && rect.bottom >= 100;
+      const rect = section.getBoundingClientRect();
+      const inView = rect.top <= 100 && rect.bottom >= 100;
 
-  if (!inView || hasCompleted.current) return;
+      if (!inView || hasCompleted.current) return;
 
-  e.preventDefault();
+      e.preventDefault();
 
-  setRotation((prev) => {
-    const next = e.deltaY > 0 ? prev - anglePerCard : prev + anglePerCard;
-    const normalised = ((-next % 360) + 360) % 360;
-    const index = Math.round(normalised / anglePerCard) % quantity;
-    setActiveIndex(index);
+      setRotation((prev) => {
+        const next = e.deltaY > 0 ? prev - anglePerCard : prev + anglePerCard;
+        const normalised = ((-next % 360) + 360) % 360;
+        const index = Math.round(normalised / anglePerCard) % quantity;
+        setActiveIndex(index);
 
-    if (e.deltaY > 0) {
-      scrollCount.current += 1;
-    }
+        if (e.deltaY > 0) {
+          scrollCount.current += 1;
+        }
 
-    if (scrollCount.current >= quantity) {
-      hasCompleted.current = true;
-    }
+        if (scrollCount.current >= quantity) {
+          hasCompleted.current = true;
+        }
 
-    return next;
-  });
-};
+        return next;
+      });
+    };
 
-  window.addEventListener('wheel', onWheel, { passive: false });
-  return () => window.removeEventListener('wheel', onWheel);
-}, [anglePerCard, quantity]);
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => window.removeEventListener('wheel', onWheel);
+  }, [anglePerCard, quantity]);
 
   const goNext = () => {
     setRotation((prev) => {
@@ -65,22 +79,26 @@ const onWheel = (e) => {
     });
   };
 
+  const current = projects[activeIndex];
+
   return (
-   <section
-  id="projects"
-  ref={sectionRef}
-  className="relative w-full min-h-[130vh] overflow-hidden bg-transparent flex flex-col items-center pt-16"
->
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="relative w-full min-h-[130vh] overflow-hidden bg-transparent flex flex-col items-center pt-16"
+    >
       {/* Title */}
-      {/* Faded background title */}
-<div className="container mx-auto px-6">
+      <div className="container mx-auto px-6">
         <h1 className="text-5xl font-bold text-center text-white mb-8 font-badscript">
           My Projects
         </h1>
-</div>
+      </div>
 
       {/* 3D Carousel */}
-      <div className="relative w-full flex items-center justify-center" style={{ height: '400px', perspective: '1400px' }}>
+      <div
+        className="relative w-full flex items-center justify-center"
+        style={{ height: '400px', perspective: '1400px' }}
+      >
         <div
           className="relative"
           style={{
@@ -101,12 +119,15 @@ const onWheel = (e) => {
                   transform: `rotateY(${index * anglePerCard}deg) translateZ(550px)`,
                 }}
                 onClick={() => {
+                  if (isFront) {
+                    openProject(project);
+                    return;
+                  }
                   const diff = index - activeIndex;
                   setRotation((prev) => prev - diff * anglePerCard);
                   setActiveIndex(index);
                 }}
               >
-                {/* Card Image */}
                 <img
                   src={project.imageSrc}
                   alt={project.title}
@@ -117,18 +138,6 @@ const onWheel = (e) => {
                     transition: 'all 0.3s ease',
                   }}
                 />
-
-                {/* Title overlay on front card only */}
-                {isFront && (
-                  <div
-                    className="absolute bottom-0 left-0 right-0 rounded-b-xl px-2 py-2 text-center"
-                    style={{ background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(4px)' }}
-                  >
-                    {/* <p className="text-[#00b3ff] text-xs font-bold leading-tight">
-                      {project.title}
-                    </p> */}
-                  </div>
-                )}
               </div>
             );
           })}
@@ -152,25 +161,48 @@ const onWheel = (e) => {
       </div>
 
       {/* Project Info Below */}
-<div className="mt-8 text-center px-6 max-w-2xl transition-all duration-500 relative z-10 bg-transparent">
-        <h2 className="text-2xl md:text-3xl font-bold text-[#00b3ff] mb-3">
-          {projects[activeIndex].title}
-        </h2>
-        <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-4">
-          {projects[activeIndex].description}
+      <div className="mt-8 text-center px-6 max-w-2xl transition-all duration-500 relative z-10 bg-transparent">
+        <div className="flex items-center justify-center gap-3 mb-3">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#00b3ff]">
+            {current.title}
+          </h2>
+          <button
+            onClick={() => openProject(current)}
+            aria-label={`View details of ${current.title}`}
+            title="View details"
+            className="shrink-0 rounded-full border border-[#00b3ff] p-2 text-[#00b3ff] hover:bg-[#00b3ff] hover:text-black transition-all duration-300"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M7 17L17 7M9 7h8v8" />
+            </svg>
+          </button>
+        </div>
+
+        <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-1 line-clamp-3">
+          {current.description}
         </p>
+        <button
+          onClick={() => openProject(current)}
+          className="text-[#00b3ff] text-sm hover:underline mb-4"
+        >
+          more…
+        </button>
+
         <div className="flex flex-wrap justify-center gap-2">
-          {projects[activeIndex].techUsed.map((tech, i) => (
+          {current.techUsed.map((tech, i) => (
             <span
               key={i}
               className="px-3 py-1 text-xs rounded-full border border-[#00b3ff] text-[#00b3ff]"
             >
-              {tech}
+              {tech.trim()}
             </span>
           ))}
         </div>
-        <p className="text-gray-500 text-xs mt-3">{projects[activeIndex].date}</p>
+        <p className="text-gray-500 text-xs mt-3">{current.date}</p>
       </div>
+
+      {/* Popup */}
+      {selected && <ProjectModal project={selected} onClose={closeProject} />}
     </section>
   );
 };
