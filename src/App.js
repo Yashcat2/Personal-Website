@@ -8,6 +8,7 @@ import Navbar from './Section/Navbar';
 import Footer from './Section/Footer';
 import Achievements from './Section/Achivements';
 import Scanning from './Section/Components/PreLoad/FingerPrint'; // Import Scanning Component
+import Internship from './Section/Internship';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -43,6 +44,7 @@ function App() {
         <div className="flex flex-col">
           <Skills />
           <Projects />
+          <Internship />
           <Achievements />
           <Contact />
           <Footer />
