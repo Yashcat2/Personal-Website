@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import ParticlesBackground from "./Components/Background/ParticlesBackground"; // Ensure correct import
 import cv from '../Assests/cv/Yashodha Gunawardhana.pdf';
+import { SiTryhackme } from "react-icons/si";
 const Home = () => {
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -17,9 +18,8 @@ const Home = () => {
 
       {/* Home Content */}
       <div
-        className={`flex flex-col text-center md:text-left items-center md:items-start justify-center relative z-10 transition-transform duration-1000 ${
-          isLoaded ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-        }`}
+        className={`flex flex-col text-center md:text-left items-center md:items-start justify-center relative z-10 transition-transform duration-1000 ${isLoaded ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+          }`}
       >
         <h1 className="text-4xl md:text-6xl font-bold">
           Hi, It's <span className="text-main-color">Yashodha</span>
@@ -36,28 +36,31 @@ const Home = () => {
         {/* Social Icons */}
         <div className="flex justify-center md:justify-start space-x-6 mt-8">
           {[
-            { name: "linkedin-square", url: "https://www.linkedin.com/in/yashodha-gunawardhana/" },
-            { name: "gmail", url: "mailto:ikykgunawardhana@gmail.com" },
-            { name: "github", url: "https://github.com/Yashcat2" },
-            { name: "whatsapp", url: "https://wa.me/+94703199598" }
-          ].map((icon) => (
+            { Icon: SiTryhackme, url: "https://tryhackme.com/p/YashCat", label: "TryHackMe" },
+
+            { name: "linkedin-square", url: "https://www.linkedin.com/in/yashodha-gunawardhana/", label: "LinkedIn" },
+            { name: "gmail", url: "mailto:ikykgunawardhana@gmail.com", label: "Email" },
+            { name: "github", url: "https://github.com/Yashcat2", label: "GitHub" },
+            { name: "whatsapp", url: "https://wa.me/+94703199598", label: "WhatsApp" },
+          ].map((item) => (
             <a
-              key={icon.url}
-              href={icon.url}
+              key={item.url}
+              href={item.url}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={item.label}
+              title={item.label}
               className="icon-hover flex items-center justify-center w-[40px] md:w-[45px] h-[40px] md:h-[45px] border-2 border-[#00b3ff] text-[#00b3ff] rounded-full text-2xl md:text-3xl"
             >
-              <i className={`bx bxl-${icon.name}`}></i>
+              {item.Icon ? <item.Icon /> : <i className={`bx bxl-${item.name}`}></i>}
             </a>
           ))}
         </div>
 
         {/* Buttons */}
         <div
-          className={`flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-8 mt-8 transition-transform duration-1000 ${
-            isLoaded ? "translate-y-0 opacity-100 delay-800" : "translate-y-10 opacity-0"
-          }`}
+          className={`flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-8 mt-8 transition-transform duration-1000 ${isLoaded ? "translate-y-0 opacity-100 delay-800" : "translate-y-10 opacity-0"
+            }`}
         >
           <a
             href="#contact"
@@ -77,9 +80,8 @@ const Home = () => {
 
       {/* Home Image */}
       <div
-        className={`relative transition-transform duration-1000 ${
-          isLoaded ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-        }`}
+        className={`relative transition-transform duration-1000 ${isLoaded ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+          }`}
       >
         <img
           src="yash.png"

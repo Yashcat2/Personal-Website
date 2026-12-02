@@ -9,6 +9,7 @@ import Footer from './Section/Footer';
 import Achievements from './Section/Achivements';
 import Scanning from './Section/Components/PreLoad/FingerPrint'; // Import Scanning Component
 import Internship from './Section/Internship';
+import Learning from './Section/Learning';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -46,6 +47,7 @@ function App() {
           <Projects />
           <Internship />
           <Achievements />
+          <Learning />
           <Contact />
           <Footer />
         </div>

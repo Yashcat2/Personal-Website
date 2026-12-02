@@ -83,15 +83,15 @@ code {
 @keyframes words {
   0%,
   20% {
-    content: "FrontEnd Developer";
+    content: "Cyber Security Enthusiast";
   }
   21%,
   40% {
-    content: "BackEnd Developer";
+    content: "FrontEnd Developer";
   }
   41%,
   60% {
-    content: "Cyber Security Enthusiast";
+    content: "BackEnd Developer";
   }
   61%,
   80% {
