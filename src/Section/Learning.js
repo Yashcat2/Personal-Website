@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { thmProfile, thmBadges, certificates } from './Components/LearningSection/LearningData';
+import { certificates } from './Components/LearningSection/LearningData';
 
 const Corners = () => (
   <>
@@ -9,13 +9,6 @@ const Corners = () => (
     <span className="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-[#00b3ff]" />
     <span className="absolute bottom-0 right-0 h-3 w-3 border-b-2 border-r-2 border-[#00b3ff]" />
   </>
-);
-
-const ShieldIcon = () => (
-  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00b3ff" strokeWidth="1.5">
-    <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z" />
-    <path d="M9 12l2 2 4-4" />
-  </svg>
 );
 
 const Lightbox = ({ cert, onClose }) => {
@@ -64,59 +57,6 @@ const Learning = () => {
       <p className="text-gray-400 text-sm mb-14 text-center max-w-xl">
         Hands-on labs and structured courses I completed on my own to build practical security skills.
       </p>
-
-      {/* TryHackMe panel
-      <div className="relative w-full max-w-5xl border border-[#00b3ff]/30 bg-[#0a0f14]/80 backdrop-blur p-6 md:p-8 mb-16">
-        <Corners />
-
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-          <div>
-            <p className="text-xs tracking-[0.3em] text-[#00b3ff]">TRYHACKME</p>
-            <h2 className="text-2xl font-bold text-white">@{thmProfile.username}</h2>
-          </div>
-          <a
-            href={thmProfile.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="self-start md:self-auto rounded-lg border border-[#00b3ff] text-[#00b3ff] px-4 py-2 text-sm font-medium hover:bg-[#00b3ff] hover:text-black transition"
-          >
-            View profile ↗
-          </a>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-          {thmProfile.stats.map((s, i) => (
-            <div key={i} className="border border-[#00b3ff]/25 bg-black/40 px-4 py-3 text-center">
-              <p className="text-2xl font-bold text-[#00b3ff]">{s.value}</p>
-              <p className="text-xs uppercase tracking-wider text-gray-400 mt-1">{s.label}</p>
-            </div>
-          ))}
-        </div>
-
-        {thmBadges.length > 0 && (
-          <>
-            <p className="text-xs tracking-[0.25em] text-gray-400 mb-3">BADGES EARNED</p>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
-              {thmBadges.map((b, i) => (
-                <div
-                  key={i}
-                  title={b.name}
-                  className="group flex flex-col items-center gap-2 text-center"
-                >
-                  <div className="h-20 w-20 flex items-center justify-center rounded-full border border-[#00b3ff]/30 bg-black/50 group-hover:shadow-[0_0_18px_#00b3ff] group-hover:border-[#00b3ff] transition">
-                    {b.image ? (
-                      <img src={b.image} alt={b.name} className="h-14 w-14 object-contain" />
-                    ) : (
-                      <ShieldIcon />
-                    )}
-                  </div>
-                  <span className="text-[11px] text-gray-300 leading-tight">{b.name}</span>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-      </div> */}
 
       {/* Certificates */}
       <div className="w-full max-w-5xl">
